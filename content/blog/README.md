@@ -24,6 +24,8 @@ Your post starts here.
 - `draft: true` shows the post in `npm run dev` (with a Draft badge) but hides it from the live site.
   Delete the line or set it to `false` to publish.
 - Reading time is worked out for you.
+- Made a real revision to an old post? Add `updated: 2026-12-01` so search engines see a fresh `dateModified`.
+- Each post gets its own link-preview image, JSON-LD and a spot in `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` automatically.
 
 ## What you can use
 

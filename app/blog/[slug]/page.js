@@ -4,6 +4,7 @@ import Shell from '@/components/blog/Shell';
 import PostChrome from '@/components/blog/PostChrome';
 import { SITE_URL } from '@/lib/data';
 import { getPost, getPostMeta, getPosts } from '@/lib/blog';
+import { JsonLd, LOCALE, NAME, TWITTER, postSchema } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getPosts().map(p => ({ slug: p.slug }));
@@ -14,11 +15,24 @@ export async function generateMetadata({ params }) {
   const post = getPostMeta(slug);
   if (!post) return {};
   return {
-    title: `${post.title} — Kshitiz Dayal`,
+    title: post.title,
     description: post.excerpt,
+    keywords: post.tags,
+    authors: [{ name: NAME, url: '/' }],
     alternates: { canonical: `/blog/${slug}` },
-    openGraph: { type: 'article', title: post.title, description: post.excerpt, publishedTime: post.date, authors: ['Kshitiz Dayal'] },
-    twitter: { card: 'summary', title: post.title, description: post.excerpt, creator: '@14_kshitiz' },
+    openGraph: {
+      type: 'article',
+      siteName: NAME,
+      locale: LOCALE,
+      url: `/blog/${slug}`,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      authors: [NAME],
+      tags: post.tags,
+    },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt, creator: TWITTER },
   };
 }
 
@@ -35,6 +49,7 @@ export default async function PostPage({ params }) {
 
   return (
     <Shell posts={posts}>
+      <JsonLd data={postSchema(post)} />
       <PostChrome />
       <article className="post">
         <header className="post__head">
@@ -49,7 +64,7 @@ export default async function PostPage({ params }) {
           <h1 className="post__title blog-in" style={{ '--d': 2 }}>{post.title}</h1>
           {post.excerpt && <p className="post__excerpt blog-in" style={{ '--d': 3 }}>{post.excerpt}</p>}
           <div className="post__author blog-in" style={{ '--d': 4 }}>
-            <img src="/assets/images/avatar.png" alt="" width="44" height="44" />
+            <img src="/assets/images/avatar.png" alt="Kshitiz Dayal" width="44" height="44" />
             <span><b>Kshitiz Dayal</b><small>Co-founder, StatOz · Flutter & full-stack developer</small></span>
           </div>
         </header>

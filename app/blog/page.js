@@ -1,11 +1,14 @@
 import Shell from '@/components/blog/Shell';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { getPosts } from '@/lib/blog';
+import { JsonLd, LOCALE, NAME, blogSchema } from '@/lib/seo';
 
 export const metadata = {
-  title: 'Blog — Kshitiz Dayal',
-  description: 'Notes on Flutter, the web, games and building StatOz, by Kshitiz Dayal.',
+  title: 'Blog',
+  description: 'Notes on Flutter, Next.js, Node.js, system design, games and building StatOz, by Kshitiz Dayal.',
   alternates: { canonical: '/blog', types: { 'application/rss+xml': '/blog/rss.xml' } },
+  openGraph: { type: 'website', siteName: NAME, locale: LOCALE, url: '/blog', title: `Blog — ${NAME}`, description: 'Notes on Flutter, the web, system design, games and building StatOz.' },
+  twitter: { card: 'summary_large_image', title: `Blog — ${NAME}`, description: 'Notes on Flutter, the web, system design, games and building StatOz.' },
 };
 
 export default function BlogPage() {
@@ -13,6 +16,7 @@ export default function BlogPage() {
 
   return (
     <Shell posts={posts}>
+      <JsonLd data={blogSchema(posts)} />
       <header className="blog-hero">
         <div className="wrap">
           <p className="kicker blog-in">// blog · ~/kshitiz/notes</p>

@@ -8,15 +8,18 @@ import Work from '@/components/Work';
 import Log from '@/components/Log';
 import Stack from '@/components/Stack';
 import Writing from '@/components/Writing';
+import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import Palette from '@/components/Palette';
 import { getPosts } from '@/lib/blog';
+import { JsonLd, homeSchema } from '@/lib/seo';
 
 export default function Home() {
   const posts = getPosts();
 
   return (
     <>
+      <JsonLd data={homeSchema(posts)} />
       <Boot />
       <Effects />
       <Nav />
@@ -28,6 +31,7 @@ export default function Home() {
         <Log />
         <Stack />
         <Writing posts={posts} />
+        <Faq />
         <Contact />
       </main>
       <Palette posts={posts} />
